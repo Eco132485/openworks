@@ -208,7 +208,10 @@
      filters). Apply to floating chrome (tab bars, dialogs, popovers,
      menus); never to body text or code where readability wins. Pair with
      a Tailwind radius but NOT bg-*: a bg utility lives in a later cascade
-     layer and would paint over the translucent tint. */
+     layer and would paint over the translucent tint. Write backdrop-filter
+     unprefixed only: the build adds the -webkit- copy itself, and a
+     hand-written one after it made the build drop the standard property,
+     which left Chrome with no blur and every glass surface see-through. */
   :root {
     --glass-blur: 10px;
     --glass-saturate: 150%;
@@ -228,7 +231,6 @@
   .glass-strong {
     background: var(--glass-tint);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 0 var(--glass-highlight);
   }
@@ -241,14 +243,12 @@
   .glass-bar {
     background: var(--glass-tint);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   }
 
   /* Content card: glass surface with radius + padding baked in. */
   .panel {
     background: var(--glass-tint);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 0 var(--glass-highlight);
     border-radius: 1rem;
@@ -264,7 +264,6 @@
     border-radius: 9999px;
     background: var(--glass-tint);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 0 var(--glass-highlight);
     font-family: var(--font-mono);
@@ -289,7 +288,6 @@
       inset 0 -2px 3px rgba(26, 23, 20, 0.06),
       0 2px 5px rgba(26, 23, 20, 0.12);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     transition:
       left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
       width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);

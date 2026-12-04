@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import AgentCursors from "../components/AgentCursors.astro";
 import { DEPLOY_URL, PRODUCT_LEDE } from "../data/product";
 
 const faq = [
@@ -25,7 +24,6 @@ const schema = [
   schema={schema}
 >
   <SiteNav home />
-  <AgentCursors />
 
       <main id="top">
         <div class="wrap">
@@ -49,7 +47,7 @@ const schema = [
                 </svg>
                 Deploy to Vercel
               </a>
-              <a class="btn btn-ghost" href="#setup">Run it locally</a>
+              <a class="btn btn-ghost" href="/docs/getting-started/">Run it locally</a>
               <a class="btn btn-ghost" href="https://github.com/seonglae/openworks">Source</a>
               <span class="note">Apache-2.0 · pre-release</span>
             </div>
@@ -242,26 +240,9 @@ const schema = [
               and it is yours. <a href="/docs/deploy/">What that flow does, step by step</a>.
             </p>
 
-            <h3>Local</h3>
             <p>
-              Node 22+, pnpm, a free <a href="https://convex.dev">Convex</a> account, and at least one agent CLI you are
-              already signed in to.
-            </p>
-            <pre><code>git clone https://github.com/seonglae/openworks.git
-cd openworks
-pnpm install
-
-# provision the backend and write .env.local
-npx convex dev --once
-
-# the backend refuses every call until this is set
-npx convex env set OPENWORKS_SERVICE_KEY "$(openssl rand -hex 32)"
-
-pnpm --filter openworks-browser dev</code></pre>
-            <p>
-              The UI comes up on <code>localhost:6001</code>. Workers are separate processes:
-              <code>scripts/worker.mts</code> handles intake, chat and PR fixes,
-              <code>scripts/agent-worker.mts</code> handles agent subscriptions.
+              To run it on your own machine instead, <a href="/docs/getting-started/">Getting started</a> walks through
+              the clone, the backend and the workers.
             </p>
           </section>
   

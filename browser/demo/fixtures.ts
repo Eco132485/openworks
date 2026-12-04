@@ -20,18 +20,88 @@ const job = (id: string, over: Job): Job => ({
   ...over,
 });
 
-const papers: [string, string, number, string[]][] = [
-  ["Attention Is All You Need", "https://arxiv.org/abs/1706.03762", 9.4, ["Transformer", "Self-Attention"]],
-  ["Deep Residual Learning for Image Recognition", "https://arxiv.org/abs/1512.03385", 8.8, ["ResNet", "Vision"]],
-  ["Denoising Diffusion Probabilistic Models", "https://arxiv.org/abs/2006.11239", 8.1, ["Diffusion", "Generative"]],
-  ["Neural Ordinary Differential Equations", "https://arxiv.org/abs/1806.07366", 7.6, ["Neural ODE", "Dynamics"]],
-  ["Chain-of-Thought Prompting", "https://arxiv.org/abs/2201.11903", 7.2, ["Reasoning", "Prompting"]],
-  ["Mixture-of-Experts with Expert Choice Routing", "https://arxiv.org/abs/2202.09368", 6.4, ["MoE", "Routing"]],
-  ["A Survey of Quantisation for Language Models", "https://arxiv.org/abs/2402.00000", 5.1, ["Quantisation"]],
+const papers: [string, string, number, string[], string[]][] = [
+  [
+    "Attention Is All You Need",
+    "https://arxiv.org/abs/1706.03762",
+    9.4,
+    ["Transformer", "Self-Attention"],
+    [
+      "Replaces recurrence with attention, so the whole sequence is seen at once.",
+      "Trains in a fraction of the wall clock the recurrent baselines need.",
+      "Sets up everything that followed it.",
+    ],
+  ],
+  [
+    "Deep Residual Learning for Image Recognition",
+    "https://arxiv.org/abs/1512.03385",
+    8.8,
+    ["ResNet", "Vision"],
+    [
+      "Each block learns a residual on top of an identity shortcut.",
+      "Networks past 100 layers train without the accuracy degrading.",
+      "Won ImageNet 2015 and became the default vision backbone.",
+    ],
+  ],
+  [
+    "Denoising Diffusion Probabilistic Models",
+    "https://arxiv.org/abs/2006.11239",
+    8.1,
+    ["Diffusion", "Generative"],
+    [
+      "Learns to reverse a fixed process that adds noise step by step.",
+      "A simplified noise-prediction loss is all the training needs.",
+      "Matches GAN image quality without adversarial training.",
+    ],
+  ],
+  [
+    "Neural Ordinary Differential Equations",
+    "https://arxiv.org/abs/1806.07366",
+    7.6,
+    ["Neural ODE", "Dynamics"],
+    [
+      "Treats depth as continuous time, with an ODE solver as the forward pass.",
+      "The adjoint method trains it in constant memory.",
+      "Handles irregularly sampled time series naturally.",
+    ],
+  ],
+  [
+    "Chain-of-Thought Prompting",
+    "https://arxiv.org/abs/2201.11903",
+    7.2,
+    ["Reasoning", "Prompting"],
+    [
+      "Few-shot examples that show the working, not only the answer.",
+      "Large gains on arithmetic and commonsense reasoning.",
+      "The effect only appears once models are large enough.",
+    ],
+  ],
+  [
+    "Mixture-of-Experts with Expert Choice Routing",
+    "https://arxiv.org/abs/2202.09368",
+    6.4,
+    ["MoE", "Routing"],
+    [
+      "Experts pick their top tokens instead of tokens picking experts.",
+      "Load stays balanced without an auxiliary loss.",
+      "Converges about twice as fast as top-k token routing.",
+    ],
+  ],
+  [
+    "A Survey of Quantisation for Language Models",
+    "https://arxiv.org/abs/2402.00000",
+    5.1,
+    ["Quantisation"],
+    [
+      "Covers post-training and quantisation-aware methods side by side.",
+      "Weights hold up at 4 bits; activations are the harder part.",
+      "Lists which methods real inference kernels actually support.",
+    ],
+  ],
 ];
 
 const jobs: Job[] = [
-  ...papers.map(([title, url, overall, keywords], i) =>
+  ...papers.map(([title, url, overall, keywords, tldr], i) =>
     job(`p${i}`, {
       type: "paper",
       title,
@@ -40,11 +110,7 @@ const jobs: Job[] = [
       _creationTime: ago(i * 0.4),
       keywords,
       scores: { overall },
-      tldr: [
-        "Replaces recurrence with attention, so the whole sequence is seen at once.",
-        "Trains in a fraction of the wall clock the recurrent baselines need.",
-        "Sets up everything that followed it.",
-      ],
+      tldr,
     }),
   ),
   job("a0", {
