@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   synthetic-smoke-test:
+    # Do not let unrelated public fork PRs trigger dependency installation.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     name: Read synthetic source with PyAirbyte
     runs-on: ubuntu-latest
     timeout-minutes: 20
