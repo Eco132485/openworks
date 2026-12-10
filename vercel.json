@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then npx convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd 'pnpm build:app'; else pnpm build:app; fi",
+  "buildCommand": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then if [ -n \"$TINYFISH_API_KEY\" ]; then npx convex env set TINYFISH_API_KEY \"$TINYFISH_API_KEY\"; fi; npx convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd 'pnpm build:app'; else pnpm build:app; fi",
   "outputDirectory": "browser/dist",
   "headers": [
     {

@@ -12,6 +12,28 @@ import { OWN_EDGES, OWN_NODES, REVIEW_EDGES, REVIEW_NODES, type FsmEdge, type Fs
 
 export function ResearchView({ focusSlug }: { focusSlug?: string | null }) {
   const [kind, setKind] = useState<ResearchKind>("own");
+  const searchTinyFish = useAction(api.researchSearch.search);
+  const [webQuery, setWebQuery] = useState("");
+  const [webLocation, setWebLocation] = useState("US");
+  const [webResults, setWebResults] = useState<FunctionReturnType<typeof api.researchSearch.search> | null>(null);
+  const [webSearchLoading, setWebSearchLoading] = useState(false);
+  const [webSearchError, setWebSearchError] = useState<string | null>(null);
+
+  const runWebSearch = async () => {
+    const query = webQuery.trim();
+    if (!query || webSearchLoading) return;
+    setWebSearchLoading(true);
+    setWebSearchError(null);
+    try {
+      const results = await searchTinyFish({ query, location: webLocation.trim().toUpperCase() || "US", language: "en" });
+      setWebResults(results);
+    } catch (error) {
+      setWebSearchError(error instanceof Error ? error.message : "Web search failed. Please try again.");
+      setWebResults(null);
+    } finally {
+      setWebSearchLoading(false);
+    }
+  };
   const projects = useQuery(api.research.listByKind, { kind });
   // A `?research=<slug>` link has to survive landing on the wrong board: a
   // review project is not in the `own` list at all, so the kind is read from
@@ -80,6 +102,66 @@ export function ResearchView({ focusSlug }: { focusSlug?: string | null }) {
 
   return (
     <div>
+      <section className="panel mb-5 p-3" aria-label="TinyFish web search">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="mono text-[11px] tracking-wider text-ink-2">WEB SEARCH</div>
+          <div className="mono text-[10px] text-ink-4">TinyFish · server-side</div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            value={webQuery}
+            onChange={(event) => setWebQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                void runWebSearch();
+              }
+            }}
+            aria-label="Search the web"
+            placeholder="Search the web…"
+            maxLength={300}
+            className="mono min-w-[180px] flex-1 bg-transparent border-b border-rule-light px-2 py-2 text-xs outline-none focus:border-rust"
+          />
+          <label className="mono flex items-center gap-1 text-[10px] text-ink-4">
+            Region
+            <input
+              aria-label="Search region country code"
+              value={webLocation}
+              onChange={(event) => setWebLocation(event.target.value.slice(0, 2))}
+              maxLength={2}
+              className="w-10 bg-transparent border-b border-rule-light px-1 py-2 text-xs uppercase outline-none focus:border-rust"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => void runWebSearch()}
+            disabled={!webQuery.trim() || webSearchLoading}
+            className="droplet rounded-full px-3 py-2 mono text-[11px] text-rust disabled:opacity-40"
+          >
+            {webSearchLoading ? "searching…" : "search"}
+          </button>
+        </div>
+        {webSearchError && <p role="alert" className="mt-2 text-xs text-red-500">{webSearchError}</p>}
+        {webResults && (
+          <div className="mt-3 space-y-2">
+            <div className="mono text-[10px] text-ink-4">{webResults.totalResults} results · English</div>
+            {webResults.results.length === 0 ? (
+              <p className="text-xs text-ink-3">No results found.</p>
+            ) : (
+              webResults.results.map((result, index) => (
+                <article key={result.url + index} className="border-t border-rule-light pt-2">
+                  <a href={result.url} target="_blank" rel="noopener noreferrer" className="text-sm text-ink hover:text-rust underline underline-offset-2">
+                    {result.title}
+                  </a>
+                  <div className="mono mt-0.5 text-[10px] text-ink-4">{result.siteName}{result.date ? ` · ${result.date}` : ""}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-3">{result.snippet}</p>
+                </article>
+              ))
+            )}
+          </div>
+        )}
+      </section>
       <div className="flex items-center gap-2 mb-4 pb-2 border-b border-rule-light">
         <button
           onClick={() => setKind("own")}
