@@ -52,6 +52,29 @@ page is on the public internet, so the deploy asks for a Clerk publishable key
 rather than letting you find out later. A free Clerk application takes about a
 minute: create it, then copy the key from **API keys**.
 
+A production Clerk instance is separate from the development instance and
+requires a domain you own. Do not put a `pk_test_` development key into
+Production. If you do not yet own a domain, leave production authentication
+unconfigured rather than exposing the app with a development identity provider.
+
+### Production deployment requirements
+
+The Vercel Production environment must contain:
+
+| Variable | Required value |
+| --- | --- |
+| `CONVEX_DEPLOY_KEY` | A Convex production deploy key beginning `prod:`, scoped to the production deployment, with `deployment:deploy` and `deployment:env:write` permissions |
+| `TINYFISH_API_KEY` | The TinyFish API key, stored as a sensitive secret |
+| `VITE_CLERK_PUBLISHABLE_KEY` | The production Clerk publishable key beginning `pk_live_` |
+| `CLERK_ISSUER_URL` | The issuer URL of that same production Clerk instance |
+| `OPENWORKS_OWNER_EMAIL` | The email address of the owner account in that production Clerk instance |
+
+The build transfers the TinyFish key, Clerk issuer and owner email to the
+Convex production deployment, then deploys functions and builds the browser
+against the production Convex URL. The deploy key needs environment-write
+permission for that transfer. Preview builds use the preview URL configured in
+Vercel and never deploy to production.
+
 ## Then three values on Convex
 
 What comes out of the build is a **closed** backend. `requireOwner` answers
