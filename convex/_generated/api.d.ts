@@ -42,6 +42,7 @@ import type * as plans from "../plans.js";
 import type * as push from "../push.js";
 import type * as pushNode from "../pushNode.js";
 import type * as research from "../research.js";
+import type * as researchSearch from "../researchSearch.js";
 import type * as researchChecklists from "../researchChecklists.js";
 import type * as researchCitations from "../researchCitations.js";
 import type * as researchExperiments from "../researchExperiments.js";
@@ -107,6 +108,7 @@ declare const fullApi: ApiFromModules<{
   push: typeof push;
   pushNode: typeof pushNode;
   research: typeof research;
+  researchSearch: typeof researchSearch;
   researchChecklists: typeof researchChecklists;
   researchCitations: typeof researchCitations;
   researchExperiments: typeof researchExperiments;
