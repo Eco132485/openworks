@@ -1,0 +1,36 @@
+name: PyAirbyte synthetic smoke test
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pyairbyte-smoke.yml"
+      - "scripts/airbyte/**"
+      - "docs/integrations/airbyte-core.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyairbyte-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-smoke-test:
+    name: Read synthetic source with PyAirbyte
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PyAirbyte
+        run: python -m pip install --disable-pip-version-check --no-input "airbyte==0.71.3"
+
+      - name: Read synthetic records
+        run: python scripts/airbyte/pyairbyte_smoke.py
