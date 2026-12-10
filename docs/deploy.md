@@ -34,12 +34,16 @@ npx convex deploy --cmd-url-env-var-name VITE_CONVEX_URL --cmd 'pnpm build:app'
 integration just created, then runs the frontend build with that deployment's
 URL in `VITE_CONVEX_URL`, which Vite compiles into the bundle.
 
-`vercel.json` guards that on `CONVEX_DEPLOY_KEY` and falls back to a plain
-`pnpm build:app`. Without the guard the file would only serve the button: a
-deployment you provisioned yourself and now want a hosted page for has no
-deploy key, and an unconditional `convex deploy` would fail its build. With it,
-one file covers both, and the fallback build uses whatever `VITE_CONVEX_URL`
-you set on the project.
+Production builds now fail closed unless `CONVEX_DEPLOY_KEY` is a
+`prod:` deploy key, `VITE_CLERK_PUBLISHABLE_KEY` is a live Clerk key, and the
+TinyFish key, Clerk issuer and owner email are configured. This prevents a
+Vercel Production build from silently deploying to a development Convex
+deployment or shipping an unauthenticated frontend. The build copies the
+TinyFish key, Clerk issuer and owner email into the targeted Convex deployment
+without printing their values, then deploys the backend and builds the UI.
+
+Preview and development builds only build the UI; they do not push functions
+to the production Convex backend.
 
 ### Clerk
 
