@@ -55,6 +55,11 @@ export const DOC_GROUPS: DocGroup[] = [
         blurb: "Subscriptions that fan out on entity events, queue autonomous runs, and post results back as comments.",
       },
       {
+        slug: "day-trader-skill",
+        title: "RELION Day Trader",
+        blurb: "Reusable paper-only Forex and crypto analysis skill with a deterministic risk-manager veto.",
+      },
+      {
         slug: "pull-requests",
         title: "Pull requests",
         blurb: "Open PRs across your accounts and orgs in one queue, with a fix dispatched to a CLI.",
