@@ -24,14 +24,24 @@ PyAirbyte is **not Airbyte Core** and does not replace the full Airbyte service:
 
 For an initial reproducible smoke test, pin the stable PyAirbyte package version `airbyte==0.71.3` and use Python 3.12 (the published package metadata requires Python >=3.10 and <3.13). Do not float to an unpinned latest version or pre-release.
 
-### Permitted prototype execution
+### Prototype workflow added
 
-- Prefer a short-lived development session or a manually initiated, time-limited CI job.
-- Do not schedule recurring workflows until the repository's included Actions quota and billing spend limit have been verified. GitHub Free private repositories have a monthly included minutes quota; usage beyond the included amount can be billed.
-- Keep any future job manually triggered, with a strict timeout and concurrency limit.
-- Start with the public `source-faker` connector and synthetic records only. Do not connect real customer data or production credentials during the smoke test.
-- Do not upload connector outputs as build artifacts by default; do not print record payloads or secrets to logs.
-- A production batch job requires a named source, destination, data classification, record limits, retry policy, and an approved destination API. Those are not configured by this preparation change.
+A no-secret synthetic-data check is provided in `scripts/airbyte/pyairbyte_smoke.py` and `.github/workflows/pyairbyte-smoke.yml`.
+
+- It runs only on pull requests that touch the integration files, or by manual workflow dispatch. There is no cron schedule and no real-data sync.
+- It installs the pinned PyAirbyte release and reads records from Airbyte's public `source-faker` connector.
+- It prints stream names and record counts only; it does not print record payloads or use production credentials.
+- The connected `Eco132485/openworks` repository is public. GitHub states that standard GitHub-hosted runner usage is free for public repositories. The workflow uses the standard `ubuntu-latest` runner, not a paid larger runner.
+
+This is a bounded prototype check, not a hosted Airbyte Core service or a production data pipeline.
+
+### Production batch-sync restrictions
+
+- Do not add a cron schedule or real-data source/destination until the data source, destination, data classification, record limits, retry policy, and security boundary are specified and approved.
+- Do not use production credentials in the smoke test.
+- Do not upload connector outputs as build artifacts by default.
+- A future production job must have explicit source/destination configuration, strict timeouts, concurrency limits, safe logging, and a verified $0 runtime.
+- If the repository becomes private, re-check Actions billing before running hosted jobs; private repositories have included minutes and can be billed for overage.
 
 ## Future Airbyte Core host requirements
 
@@ -74,7 +84,8 @@ Do not run `abctl local upgrade` automatically. Upgrades require an explicit, pl
 
 - [x] No paid host provisioned and no automatic upgrades enabled.
 - [x] Airbyte Core deployment blocked while no persistent host is available.
-- [ ] PyAirbyte synthetic-source smoke test executed in an approved, quota-safe runtime.
+- [x] PyAirbyte synthetic-source smoke test and no-secret workflow added.
+- [ ] PyAirbyte synthetic-source smoke test passes in GitHub Actions.
 - [ ] Persistent Docker host confirmed.
 - [ ] Host CPU, RAM, disk, network, backups, and zero-cost status verified.
 - [ ] Airbyte Core chart version explicitly pinned and recorded.
