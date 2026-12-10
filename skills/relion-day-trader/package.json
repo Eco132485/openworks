@@ -10,7 +10,7 @@
     "./risk": "./src/risk.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/day-trader.node-test.js"
   },
   "engines": {
     "node": ">=20"
