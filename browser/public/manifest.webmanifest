@@ -1,7 +1,7 @@
 {
-  "name": "Openworks AI",
-  "short_name": "Openworks AI",
-  "description": "Newsletter / paper / agent / plan viewer",
+  "name": "Openworks",
+  "short_name": "Openworks",
+  "description": "Private workspace for research projects, papers, notes, AI agents, and automated workflows.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f0e8",
